@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<!-- PRODUCTION WEB.CONFIG -->
+<!-- Copy this to web.config and update connection strings and SMTP settings for your server -->
+<configuration>
+  <appSettings>
+    <!-- Disable unobtrusive validation to avoid jQuery mapping requirement -->
+    <add key="ValidationSettings:UnobtrusiveValidationMode" value="None"/>
+    <add key="SMTP_FromEmail" value="noreply@tcil.com"/>
+    <add key="SMTP_FromName" value="TCIL Complaint"/>
+    <add key="SMTP_Enable" value="true"/>
+    <!-- SMTP Credentials - UPDATE THESE FOR YOUR SERVER -->
+    <!-- IMPORTANT: Encrypt this section in production using aspnet_regiis.exe -->
+    <add key="SMTP_UserName" value="YOUR_SMTP_USERNAME"/>
+    <add key="SMTP_Password" value="YOUR_SMTP_PASSWORD"/>
+    <!-- Environment setting -->
+    <add key="Environment" value="Production"/>
+  </appSettings>
+  <system.web>
+    <!-- PRODUCTION: Set debug to false -->
+    <compilation debug="false" targetFramework="4.8"/>
+    <httpRuntime targetFramework="4.8" maxRequestLength="5120" requestValidationMode="2.0"/>
+    <pages>
+      <namespaces>
+        <add namespace="System.Web.UI"/>
+      </namespaces>
+    </pages>
+    <!-- Session Management Configuration -->
+    <!-- For server farms, use StateServer or SQLServer mode instead of InProc -->
+    <sessionState 
+      mode="InProc" 
+      timeout="30" 
+      cookieless="false" 
+      regenerateExpiredSessionId="true" 
+      cookieName="ASP.NET_SessionId"
+      stateConnectionString="tcpip=127.0.0.1:42424"
+      sqlConnectionString="data source=127.0.0.1;Trusted_Connection=yes"/>
+    <!-- Custom Error Pages - PRODUCTION: Set mode to On -->
+    <customErrors mode="On" defaultRedirect="~/Error.aspx">
+      <error statusCode="404" redirect="~/Error.aspx?code=404"/>
+      <error statusCode="500" redirect="~/Error.aspx?code=500"/>
+    </customErrors>
+    <!-- Security Headers -->
+    <httpCookies httpOnlyCookies="true" requireSSL="true"/>
+    <!-- Trust level for production -->
+    <trust level="Full"/>
+  </system.web>
+  <connectionStrings>
+    <!-- PRODUCTION: Update this with your server database connection -->
+    <!-- For SQL Server Authentication: -->
+    <!-- Data Source=YOUR_SERVER_NAME;Initial Catalog=TCILComplaintSystemDB;User ID=YOUR_USER;Password=YOUR_PASSWORD; -->
+    <!-- For Windows Authentication: -->
+    <!-- Data Source=YOUR_SERVER_NAME;Initial Catalog=TCILComplaintSystemDB;Integrated Security=True; -->
+    <add name="ComplaintDBConnection" 
+         connectionString="Data Source=YOUR_SERVER_NAME;Initial Catalog=TCILComplaintSystemDB;Integrated Security=True;" 
+         providerName="System.Data.SqlClient"/>
+  </connectionStrings>
+  <system.net>
+    <mailSettings>
+      <smtp from="noreply@tcil.com">
+        <!-- SMTP credentials moved to appSettings for security -->
+        <network host="smtp.gmail.com" port="587" enableSsl="true"/>
+      </smtp>
+    </mailSettings>
+  </system.net>
+  <system.webServer>
+    <defaultDocument>
+      <files>
+        <clear/>
+        <add value="Default.aspx"/>
+      </files>
+    </defaultDocument>
+    <!-- Security Headers for Production -->
+    <httpProtocol>
+      <customHeaders>
+        <add name="X-Content-Type-Options" value="nosniff"/>
+        <add name="X-Frame-Options" value="DENY"/>
+        <add name="X-XSS-Protection" value="1; mode=block"/>
+        <add name="Strict-Transport-Security" value="max-age=31536000"/>
+      </customHeaders>
+      <remove name="X-Powered-By"/>
+    </httpProtocol>
+    <!-- URL Rewrite Rules (if needed) -->
+    <rewrite>
+      <rules>
+        <!-- Force HTTPS in production -->
+        <rule name="Force HTTPS" stopProcessing="true">
+          <match url="(.*)"/>
+          <conditions>
+            <add input="{HTTPS}" pattern="off" ignoreCase="true"/>
+          </conditions>
+          <action type="Redirect" url="https://{HTTP_HOST}/{R:1}" redirectType="Permanent"/>
+        </rule>
+      </rules>
+    </rewrite>
+  </system.webServer>
+</configuration>
+

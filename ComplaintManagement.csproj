@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{12345678-1234-1234-1234-123456789012}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ComplaintManagement</RootNamespace>
+    <AssemblyName>ComplaintManagement</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Net" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Admin\AdminAddComplaint.aspx" />
+    <Content Include="Admin\AdminStats.aspx" />
+    <Content Include="Admin\AdminUpdateComplaint.aspx" />
+    <Content Include="Default.aspx" />
+    <Content Include="Admin\AdminLogin.aspx" />
+    <Content Include="Admin\Complaints.aspx" />
+    <Content Include="User\UserLogin.aspx" />
+    <Content Include="User\UserRegistration.aspx" />
+    <Content Include="User\UserDashboard.aspx" />
+    <Content Include="User\AddComplaint.aspx" />
+    <Content Include="User\ComplaintList.aspx" />
+    <Content Include="User\UpdateComplaint.aspx" />
+    <Content Include="Manager\ManagerDashboard.aspx" />
+    <Content Include="Manager\ManagerUpdateComplaint.aspx" />
+    <Content Include="Admin\AdminManageManagers.aspx" />
+    <Content Include="Admin\GenerateAdminHash.aspx" />
+    <Content Include="Admin\SetupAdmin.aspx" />
+    <Content Include="Shared\Error.aspx" />
+    <Content Include="TestPasswordHash.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="CaptchaHandler.ashx" />
+    <Content Include="Styles\Site.css" />
+    <Content Include="Images\tcil.png" />
+    <Content Include="web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Admin\AdminAddComplaint.aspx.cs">
+      <DependentUpon>Admin\AdminAddComplaint.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminAddComplaint.aspx.designer.cs">
+      <DependentUpon>Admin\AdminAddComplaint.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AdminStats.aspx.cs">
+      <DependentUpon>Admin\AdminStats.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminStats.aspx.designer.cs">
+      <DependentUpon>Admin\AdminStats.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AdminUpdateComplaint.aspx.cs">
+      <DependentUpon>Admin\AdminUpdateComplaint.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminUpdateComplaint.aspx.designer.cs">
+      <DependentUpon>Admin\AdminUpdateComplaint.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AdminLogin.aspx.cs">
+      <DependentUpon>Admin\AdminLogin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminLogin.aspx.designer.cs">
+      <DependentUpon>Admin\AdminLogin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Complaints.aspx.cs">
+      <DependentUpon>Admin\Complaints.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Complaints.aspx.designer.cs">
+      <DependentUpon>Admin\Complaints.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\UserLogin.aspx.cs">
+      <DependentUpon>User\UserLogin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\UserLogin.aspx.designer.cs">
+      <DependentUpon>User\UserLogin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\UserRegistration.aspx.cs">
+      <DependentUpon>User\UserRegistration.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\UserRegistration.aspx.designer.cs">
+      <DependentUpon>User\UserRegistration.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\UserDashboard.aspx.cs">
+      <DependentUpon>User\UserDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\UserDashboard.aspx.designer.cs">
+      <DependentUpon>User\UserDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\AddComplaint.aspx.cs">
+      <DependentUpon>User\AddComplaint.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\AddComplaint.aspx.designer.cs">
+      <DependentUpon>User\AddComplaint.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\ComplaintList.aspx.cs">
+      <DependentUpon>User\ComplaintList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\ComplaintList.aspx.designer.cs">
+      <DependentUpon>User\ComplaintList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\UpdateComplaint.aspx.cs">
+      <DependentUpon>User\UpdateComplaint.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\UpdateComplaint.aspx.designer.cs">
+      <DependentUpon>User\UpdateComplaint.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\ManagerDashboard.aspx.cs">
+      <DependentUpon>Manager\ManagerDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manager\ManagerDashboard.aspx.designer.cs">
+      <DependentUpon>Manager\ManagerDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manager\ManagerUpdateComplaint.aspx.cs">
+      <DependentUpon>Manager\ManagerUpdateComplaint.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manager\ManagerUpdateComplaint.aspx.designer.cs">
+      <DependentUpon>Manager\ManagerUpdateComplaint.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\AdminManageManagers.aspx.cs">
+      <DependentUpon>Admin\AdminManageManagers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\AdminManageManagers.aspx.designer.cs">
+      <DependentUpon>Admin\AdminManageManagers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\SecurityHelper.cs" />
+    <Compile Include="Shared\CustomValidators.cs" />
+    <Compile Include="Shared\BasePage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\AppHelper.cs" />
+    <Compile Include="Admin\GenerateAdminHash.aspx.cs">
+      <DependentUpon>Admin\GenerateAdminHash.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\GenerateAdminHash.aspx.designer.cs">
+      <DependentUpon>Admin\GenerateAdminHash.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\SetupAdmin.aspx.cs">
+      <DependentUpon>Admin\SetupAdmin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\SetupAdmin.aspx.designer.cs">
+      <DependentUpon>Admin\SetupAdmin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\Error.aspx.cs">
+      <DependentUpon>Shared\Error.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\Error.aspx.designer.cs">
+      <DependentUpon>Shared\Error.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CaptchaHandler.ashx.cs">
+      <DependentUpon>CaptchaHandler.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="TestPasswordHash.aspx.cs">
+      <DependentUpon>TestPasswordHash.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TestPasswordHash.aspx.designer.cs">
+      <DependentUpon>TestPasswordHash.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Properties\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:8081/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>
