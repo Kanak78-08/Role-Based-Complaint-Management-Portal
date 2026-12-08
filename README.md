@@ -49,8 +49,4 @@ The `Complaints` table includes:
 - Status
 - CreatedDate
 
-## Admin Credentials
-
-- Username: `admin`
-- Password: `admin000`
 
